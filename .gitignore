@@ -1,0 +1,8 @@
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+mis-consultas.sql
