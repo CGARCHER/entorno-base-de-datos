@@ -1,16 +1,18 @@
+name: entorno-bd-curso
+
 services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: tienda
-      POSTGRES_PASSWORD: "SoloLocal-RA3-admin"
+      POSTGRES_DB: curso
+      POSTGRES_PASSWORD: "SoloLocal-Admin-2026"
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - datos:/var/lib/postgresql/data
-      - ./inicio.sql:/docker-entrypoint-initdb.d/01-inicio.sql:ro
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "tienda"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "curso"]
       interval: 3s
       timeout: 5s
       retries: 20
@@ -23,7 +25,7 @@ services:
         condition: service_healthy
     environment:
       PGADMIN_DEFAULT_EMAIL: alumno@example.com
-      PGADMIN_DEFAULT_PASSWORD: "Clase-RA3-2026"
+      PGADMIN_DEFAULT_PASSWORD: "Clase-SQL-2026"
       PGADMIN_DISABLE_POSTFIX: "1"
     ports:
       - "127.0.0.1:5050:80"
@@ -35,8 +37,8 @@ services:
       start_period: 30s
     volumes:
       - panel:/var/lib/pgadmin
-      - ./servers.json:/pgadmin4/servers.json:ro
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
 
 volumes:
-  datos:
+  postgres-data:
   panel:

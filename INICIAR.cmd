@@ -9,7 +9,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo [2/3] Preparando la tienda. La primera descarga puede tardar varios minutos.
+echo [2/3] Preparando PostgreSQL y pgAdmin. La primera descarga puede tardar varios minutos.
 docker compose up -d --wait --wait-timeout 330
 if errorlevel 1 (
   echo No se ha completado el arranque. Revisa el mensaje anterior.
@@ -18,8 +18,9 @@ if errorlevel 1 (
   exit /b 1
 )
 echo [3/3] Todo listo. Abre http://127.0.0.1:5050
-echo pgAdmin: alumno@example.com   Clave: Clase-RA3-2026
-echo Servidor Tienda 1 DAW: Practica-RA3
+echo pgAdmin: alumno@example.com   Clave: Clase-SQL-2026
+echo Servidor PostgreSQL del curso: Practica-SQL
+echo Bases: curso para tus tablas y ejemplo para las primeras consultas.
 if /I "%~1"=="--prueba" exit /b 0
 start "" "http://127.0.0.1:5050"
 pause

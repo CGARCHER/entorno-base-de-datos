@@ -1,6 +1,8 @@
--- Solo en el primer arranque, con el volumen de datos vacío.
+-- Inicialización automática mediante psql. Los ejercicios se hacen como alumno.
+CREATE DATABASE ejemplo OWNER alumno;
+\connect ejemplo
+SET ROLE alumno;
 BEGIN;
-CREATE ROLE alumno LOGIN PASSWORD 'Practica-RA3';
 
 -- Precio de catálogo en euros. Descuento en porcentaje, NULL si está pendiente.
 CREATE TABLE public.videojuegos (
@@ -35,9 +37,5 @@ INSERT INTO public.generos VALUES (1,'Aventura'), (2,'Puzles'), (3,'Acción');
 INSERT INTO public.videojuego_genero VALUES
     (1,1), (1,2), (2,1), (3,2), (4,3), (5,1), (5,2), (6,1), (7,3), (8,2);
 
--- Las tablas de ejemplo se conservan. El alumno puede crear las suyas en taller.
-REVOKE CREATE ON SCHEMA public FROM PUBLIC;
-GRANT USAGE ON SCHEMA public TO alumno;
-GRANT SELECT ON public.videojuegos, public.generos, public.videojuego_genero TO alumno;
-CREATE SCHEMA taller AUTHORIZATION alumno;
 COMMIT;
+SELECT COUNT(*) AS juegos FROM public.videojuegos;
